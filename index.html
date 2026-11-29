@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPL Season 1 - প্লেয়ার রেজিস্ট্রেশন ফর্ম</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .role-radio:checked + label {
+            background-color: #10b981;
+            color: white;
+            border-color: #10b981;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        .size-radio:checked + label {
+            background-color: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+        .payment-radio:checked + label {
+            border-width: 2px;
+            transform: scale(1.02);
+        }
+        #pay_bkash:checked + label {
+            border-color: #e2136e;
+            background-color: #fdf2f8;
+            color: #e2136e;
+        }
+        #pay_nagad:checked + label {
+            border-color: #f6921e;
+            background-color: #fff7ed;
+            color: #ea580c;
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4 flex items-center justify-center text-slate-800">
+
+    <div class="max-w-xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-emerald-600 to-teal-700 p-6 text-center text-white">
+            <h1 class="text-2xl md:text-3xl font-bold tracking-wide">KPL Season 1</h1>
+            <p class="text-emerald-100 text-sm mt-1">প্লেয়ার রেজিস্ট্রেশন ফর্ম (ওয়ার্ড নং ৮ ও ৯)</p>
+            <div class="mt-3 inline-block bg-white/20 backdrop-blur-sm px-4 py-1 rounded-full text-xs font-semibold">
+                রেজিস্ট্রেশন ফি: ৪০০ টাকা | শেষ তারিখ: ১১ ডিসেম্বর
+            </div>
+        </div>
+
+        <!-- Form (Connected to mssimams222@gmail.com via FormSubmit) -->
+        <form action="https://formsubmit.co/mssimams222@gmail.com" method="POST" enctype="multipart/form-data" class="p-6 md:p-8 space-y-6">
+            
+            <!-- FormSubmit Configuration -->
+            <input type="hidden" name="_subject" value="নতুন প্লেয়ার রেজিস্ট্রেশন - KPL Season 1">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+
+            <!-- Step 1: Payment Section -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-4">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider bg-rose-600 text-white px-2.5 py-0.5 rounded">ধাপ ১: পেমেন্ট</span>
+                    <span class="text-xs text-slate-500 font-medium">Send Money (Personal)</span>
+                </div>
+
+                <!-- Payment Number Box -->
+                <div class="bg-white border border-slate-200 rounded-lg p-3.5 flex items-center justify-between shadow-sm">
+                    <div>
+                        <p class="text-xs text-slate-500 font-medium">বিকাশ / নগদ পার্সোনাল নাম্বার:</p>
+                        <p id="paymentNumber" class="text-xl font-bold text-slate-900 tracking-wider mt-0.5">01773068560</p>
+                    </div>
+                    <button type="button" onclick="copyNumber()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5 active:scale-95">
+                        <span id="copyBtnText">নাম্বার কপি</span>
+                    </button>
+                </div>
+
+                <!-- Payment Method Selector -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">কোন মাধ্যমে টাকা পাঠিয়েছেন? <span class="text-red-500">*</span></label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <input type="radio" id="pay_bkash" name="Payment_Method" value="bKash (বিকাশ)" class="hidden payment-radio" checked>
+                            <label for="pay_bkash" class="block text-center py-2.5 px-3 border border-slate-300 rounded-lg font-bold text-sm cursor-pointer transition">
+                                বিকাশ (bKash)
+                            </label>
+                        </div>
+                        <div>
+                            <input type="radio" id="pay_nagad" name="Payment_Method" value="Nagad (নগদ)" class="hidden payment-radio">
+                            <label for="pay_nagad" class="block text-center py-2.5 px-3 border border-slate-300 rounded-lg font-bold text-sm cursor-pointer transition">
+                                নগদ (Nagad)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transaction ID or Last Digits -->
+                <div>
+                    <label for="trxId" class="block text-sm font-semibold text-slate-700 mb-1">ট্রানজেকশন আইডি (TrxID) অথবা যে নাম্বার থেকে টাকা পাঠিয়েছেন তার শেষ ৪ ডিজিট <span class="text-red-500">*</span></label>
+                    <input type="text" id="trxId" name="Transaction_ID_or_Last_Digits" required placeholder="যেমন: 9H7K2L4M অথবা 8560"
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
+                </div>
+            </div>
+
+            <!-- Step 2: Player Info & Photo -->
+            <div class="space-y-4">
+                <span class="text-xs font-bold uppercase tracking-wider bg-emerald-600 text-white px-2.5 py-0.5 rounded">ধাপ ২: প্লেয়ারের তথ্য</span>
+
+                <!-- Player Name -->
+                <div>
+                    <label for="playerName" class="block text-sm font-semibold text-slate-700 mb-1">প্লেয়ারের পুরো নাম <span class="text-red-500">*</span></label>
+                    <input type="text" id="playerName" name="Player_Name" required placeholder="আপনার নাম লিখুন"
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
+                </div>
+
+                <!-- Ward Number -->
+                <div>
+                    <label for="wardNo" class="block text-sm font-semibold text-slate-700 mb-1">ওয়ার্ড নং <span class="text-red-500">*</span></label>
+                    <select id="wardNo" name="Ward_Number" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm bg-white">
+                        <option value="">ওয়ার্ড সিলেক্ট করুন</option>
+                        <option value="ওয়ার্ড নং ৮">ওয়ার্ড নং ৮</option>
+                        <option value="ওয়ার্ড নং ৯">ওয়ার্ড নং ৯</option>
+                    </select>
+                </div>
+
+                <!-- Player Photo Upload -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">প্লেয়ারের ছবি আপলোড করুন <span class="text-red-500">*</span></label>
+                    <div class="flex items-center gap-4">
+                        <div class="w-20 h-20 rounded-full bg-slate-100 border-2 border-dashed border-slate-300 flex items-center justify-center overflow-hidden shrink-0">
+                            <img id="photoPreview" src="" alt="Preview" class="w-full h-full object-cover hidden">
+                            <span id="photoPlaceholder" class="text-xs text-slate-400 text-center px-1">ছবি প্রিভিউ</span>
+                        </div>
+                        <div class="flex-1">
+                            <input type="file" id="playerPhoto" name="Player_Photo" accept="image/*" required onchange="previewImage(event)"
+                                class="block w-full text-sm text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 cursor-pointer">
+                            <p class="text-xs text-slate-400 mt-1">পোস্টারের জন্য পরিষ্কার ছবি দিন (JPG, PNG)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Jersey & Role -->
+            <div class="space-y-4">
+                <span class="text-xs font-bold uppercase tracking-wider bg-blue-600 text-white px-2.5 py-0.5 rounded">ধাপ ৩: জার্সি ও খেলার ধরন</span>
+
+                <!-- Jersey Number -->
+                <div>
+                    <label for="jerseyNumber" class="block text-sm font-semibold text-slate-700 mb-1">পছন্দের জার্সি নাম্বার <span class="text-red-500">*</span></label>
+                    <input type="number" id="jerseyNumber" name="Jersey_Number" required min="0" max="999" placeholder="যেমন: 7, 10, 75"
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-sm">
+                </div>
+
+                <!-- Jersey Size -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">জার্সির সাইজ <span class="text-red-500">*</span></label>
+                    <div class="grid grid-cols-5 gap-2">
+                        <div>
+                            <input type="radio" id="size_s" name="Jersey_Size" value="S" class="hidden size-radio" required>
+                            <label for="size_s" class="block text-center py-2 border border-slate-300 rounded-lg text-sm font-bold cursor-pointer hover:bg-slate-50 transition">S</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="size_m" name="Jersey_Size" value="M" class="hidden size-radio">
+                            <label for="size_m" class="block text-center py-2 border border-slate-300 rounded-lg text-sm font-bold cursor-pointer hover:bg-slate-50 transition">M</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="size_l" name="Jersey_Size" value="L" class="hidden size-radio" checked>
+                            <label for="size_l" class="block text-center py-2 border border-slate-300 rounded-lg text-sm font-bold cursor-pointer hover:bg-slate-50 transition">L</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="size_xl" name="Jersey_Size" value="XL" class="hidden size-radio">
+                            <label for="size_xl" class="block text-center py-2 border border-slate-300 rounded-lg text-sm font-bold cursor-pointer hover:bg-slate-50 transition">XL</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="size_xxl" name="Jersey_Size" value="XXL" class="hidden size-radio">
+                            <label for="size_xxl" class="block text-center py-2 border border-slate-300 rounded-lg text-sm font-bold cursor-pointer hover:bg-slate-50 transition">XXL</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Player Role -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">প্লেয়ার রোল (খেলার ধরন) <span class="text-red-500">*</span></label>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div>
+                            <input type="radio" id="role_bat" name="Player_Role" value="ব্যাটসম্যান (Batsman)" class="hidden role-radio" required>
+                            <label for="role_bat" class="block text-center py-2.5 px-2 border border-slate-300 rounded-lg text-xs md:text-sm font-bold cursor-pointer hover:bg-slate-50 transition">
+                                ব্যাটসম্যান
+                            </label>
+                        </div>
+                        <div>
+                            <input type="radio" id="role_all" name="Player_Role" value="অলরাউন্ডার (All-Rounder)" class="hidden role-radio" checked>
+                            <label for="role_all" class="block text-center py-2.5 px-2 border border-slate-300 rounded-lg text-xs md:text-sm font-bold cursor-pointer hover:bg-slate-50 transition">
+                                অলরাউন্ডার
+                            </label>
+                        </div>
+                        <div>
+                            <input type="radio" id="role_bowl" name="Player_Role" value="বোলার (Bowler)" class="hidden role-radio">
+                            <label for="role_bowl" class="block text-center py-2.5 px-2 border border-slate-300 rounded-lg text-xs md:text-sm font-bold cursor-pointer hover:bg-slate-50 transition">
+                                বোলার
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-emerald-600/30 transition transform active:scale-[0.99] text-base">
+                রেজিস্ট্রেশন সম্পন্ন করুন
+            </button>
+        </form>
+    </div>
+
+    <script>
+        function copyNumber() {
+            const num = document.getElementById('paymentNumber').innerText;
+            navigator.clipboard.writeText(num).then(() => {
+                const btnText = document.getElementById('copyBtnText');
+                btnText.innerText = 'কপি হয়েছে!';
+                setTimeout(() => {
+                    btnText.innerText = 'নাম্বার কপি';
+                }, 2000);
+            });
+        }
+
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById('photoPreview');
+                    const placeholder = document.getElementById('photoPlaceholder');
+                    img.src = e.target.result;
+                    img.classList.remove('hidden');
+                    placeholder.classList.add('hidden');
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+</body>
+</html>
